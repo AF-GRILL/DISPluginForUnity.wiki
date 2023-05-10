@@ -43,16 +43,16 @@ public class Conversions
 |Public|Static|[FEastNorthUp](../Structs/EastNorthUp)|[GetEastNorthUpVectorsFromNorthEastDownVectors](#geteastnorthupvectorsfromnortheastdownvectors)([FNorthEastDown](../Structs/NorthEastDown) NorthEastDownVectors)|Get the East, North, and Up vectors from the North, East, and Down vector struct|
 |Public|Static|void|[GetEcefXYZAndPsiThetaPhiDegreesFromUnity](#getecefxyzandpsithetaphidegreesfromunity)([Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html) UnityRotation, [Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html) UnityLocation, [GeoreferenceSystem](./GeoreferenceSystem) GeoReferencingSystem, out [Vector3Double](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/Vector3Double.cs) EcefXYZ, out [FPsiThetaPhi](../Structs/PsiThetaPhi) PsiThetaPhiDegrees, [Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html) OriginRebasingOffset)|Gets the ECEF location and the Psi (Yaw), Theta (Pitch), and Phi (Roll) in degrees of the given Unity rotation at the given Unity location|
 |Public|Static|void|[GetEcefXYZAndPsiThetaPhiRadiansFromUnity](#getecefxyzandpsithetaphiradiansfromunity)([Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html) UnityRotation, [Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html) UnityLocation, [GeoreferenceSystem](./GeoreferenceSystem) GeoReferencingSystem, out [Vector3Double](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/Vector3Double.cs) EcefXYZ, out [FPsiThetaPhi](../Structs/PsiThetaPhi) PsiThetaPhiRadians, [Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html) OriginRebasingOffset)|Gets the ECEF location and the Psi (Yaw), Theta (Pitch), and Phi (Roll) in radians of the given Unity rotation at the given Unity location|
-|Public|Static|[FHeadingPitchRoll](../Structs/HeadingPitchRoll)|[GetHeadingPitchRollFromUnityRotation](#getheadingpitchrollfromunityrotation)([Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html) UnityRotation, [Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html) UnityLocation, [GeoreferenceSystem](./GeoreferenceSystem) GeoReferencingSystem)|Gets the Heading, Pitch, and Roll in degrees of the given Unity rotation at the given Unity location|
+|Public|Static|[FHeadingPitchRoll](../Structs/HeadingPitchRoll)|[GetHeadingPitchRollFromUnityRotation](#getheadingpitchrollfromunityrotation)([Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html) UnityRotation)|Gets the Heading, Pitch, and Roll in degrees of the given Unity rotation at the given Unity location|
 |Public|Static|[FNorthEastDown](../Structs/NorthEastDown)|[GetNorthEastDownVectorsFromEastNorthUpVectors](#getnortheastdownvectorsfromeastnorthupvectors)([FEastNorthUp](../Structs/EastNorthUp) EastNorthUpVectors)|Get the North, East, and Down vectors from the East, North, and Up vector struct|
 |Public|Static|[FPsiThetaPhi](../Structs/PsiThetaPhi)|[GetPsiThetaPhiDegreesFromUnityRotation](#getpsithetaphidegreesfromunityrotation)([Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html) UnityRotation, [Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html) UnityLocation, [GeoreferenceSystem](./GeoreferenceSystem) GeoReferencingSystem, [Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html) OriginRebasingOffset)|Gets the Psi (Yaw), Theta (Pitch), and Phi (Roll) in degrees of the given Unity rotation at the given Unity location|
 |Public|Static|[FPsiThetaPhi](../Structs/PsiThetaPhi)|[GetPsiThetaPhiRadiansFromUnityRotation](#getpsithetaphiradiansfromunityrotation)([Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html) UnityRotation, [Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html) UnityLocation, [GeoreferenceSystem](./GeoreferenceSystem) GeoReferencingSystem, [Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html) OriginRebasingOffset)|Gets the Psi (Yaw), Theta (Pitch), and Phi (Roll) in radians of the given Unity rotation at the given Unity location|
 |Public|Static|void|[GetUnityLocationAndOrientationFromEntityStatePdu](#getunitylocationandorientationfromentitystatepdu)([EntityStatePdu](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/EntityStatePdu.cs) EntityStatePdu, [GeoreferenceSystem](./GeoreferenceSystem) GeoReferencingSystem, out [Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html) UnityLocation, out [Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html) UnityRotation, [Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html) OriginRebasingOffset)|Gets the Unity X, Y, Z coordinates and rotation from a DIS entity state PDU. Location values returned change depending on if GeoReferencing System is set to Flat Earth or Round Earth.|
-|Public|Static|[Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html)|[GetUnityRotationFromEntityStatePdu](#getunityrotationfromentitystatepdu)([EntityStatePdu](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/EntityStatePdu.cs) EntityStatePduIn, [GeoreferenceSystem](./GeoreferenceSystem) GeoReferencingSystem)|Gets Unity rotation from a DIS entity state PDU|
-|Public|Static|[Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html)|[GetUnityRotationFromHeadingPitchRollDegreesAtLatLon](#getunityrotationfromheadingpitchrolldegreesatlatlon)([FHeadingPitchRoll](../Structs/HeadingPitchRoll) HeadingPitchRollDegrees, double LatitudeDegrees, double LongitudeDegrees, [GeoreferenceSystem](./GeoreferenceSystem) GeoReferencingSystem)|Get the Unity rotation from the given Heading, Pitch, Roll rotation in degrees|
-|Public|Static|[Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html)|[GetUnityRotationFromHeadingPitchRollRadiansAtLatLon](#getunityrotationfromheadingpitchrollradiansatlatlon)([FHeadingPitchRoll](../Structs/HeadingPitchRoll) HeadingPitchRollRadians, double LatitudeDegrees, double LongitudeDegrees, [GeoreferenceSystem](./GeoreferenceSystem) GeoReferencingSystem)|Get the Unity rotation from the given Heading, Pitch, Roll rotation in radians|
-|Public|Static|[Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html)|[GetUnityRotationFromPsiThetaPhiDegreesAtLatLon](#getunityrotationfrompsithetaphidegreesatlatlon)([FPsiThetaPhi](../Structs/PsiThetaPhi) PsiThetaPhiDegrees, double LatitudeDegrees, double LongitudeDegrees, [GeoreferenceSystem](./GeoreferenceSystem) GeoReferencingSystem)|Get the Unity rotation from the given Psi, Theta, Phi rotation in degrees|
-|Public|Static|[Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html)|[GetUnityRotationFromPsiThetaPhiRadiansAtLatLon](#getunityrotationfrompsithetaphiradiansatlatlon)([FPsiThetaPhi](../Structs/PsiThetaPhi) PsiThetaPhiRadians, double LatitudeDegrees, double LongitudeDegrees, [GeoreferenceSystem](./GeoreferenceSystem) GeoReferencingSystem)|Get the Unity rotation from the given Psi, Theta, Phi rotation in radians|
+|Public|Static|[Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html)|[GetUnityRotationFromEntityStatePdu](#getunityrotationfromentitystatepdu)([EntityStatePdu](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/EntityStatePdu.cs) EntityStatePduIn)|Gets Unity rotation from a DIS entity state PDU|
+|Public|Static|[Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html)|[GetUnityRotationFromHeadingPitchRollDegreesAtLatLon](#getunityrotationfromheadingpitchrolldegreesatlatlon)([FHeadingPitchRoll](../Structs/HeadingPitchRoll) HeadingPitchRollDegrees, double LatitudeDegrees, double LongitudeDegrees)|Get the Unity rotation from the given Heading, Pitch, Roll rotation in degrees|
+|Public|Static|[Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html)|[GetUnityRotationFromHeadingPitchRollRadiansAtLatLon](#getunityrotationfromheadingpitchrollradiansatlatlon)([FHeadingPitchRoll](../Structs/HeadingPitchRoll) HeadingPitchRollRadians, double LatitudeDegrees, double LongitudeDegrees)|Get the Unity rotation from the given Heading, Pitch, Roll rotation in radians|
+|Public|Static|[Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html)|[GetUnityRotationFromPsiThetaPhiDegreesAtLatLon](#getunityrotationfrompsithetaphidegreesatlatlon)([FPsiThetaPhi](../Structs/PsiThetaPhi) PsiThetaPhiDegrees, double LatitudeDegrees, double LongitudeDegrees)|Get the Unity rotation from the given Psi, Theta, Phi rotation in degrees|
+|Public|Static|[Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html)|[GetUnityRotationFromPsiThetaPhiRadiansAtLatLon](#getunityrotationfrompsithetaphiradiansatlatlon)([FPsiThetaPhi](../Structs/PsiThetaPhi) PsiThetaPhiRadians, double LatitudeDegrees, double LongitudeDegrees)|Get the Unity rotation from the given Psi, Theta, Phi rotation in radians|
 |Public|Static|[Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html)|[RotateVectorAroundAxisByDegrees](#rotatevectoraroundaxisbydegrees)([Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html) vectorToRotate, double thetaRadians, [Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html) axisVector)|Rotates the vector VectorToRotate around given axis AxisVector by Theta degrees|
 |Public|Static|[dvec3](https://github.com/Philip-Trettner/GlmSharp/blob/master/GlmSharp/GlmSharp/Vec3/dvec3.cs)|[RotateVectorAroundAxisByDegrees](#rotatevectoraroundaxisbydegrees-1)([dvec3](https://github.com/Philip-Trettner/GlmSharp/blob/master/GlmSharp/GlmSharp/Vec3/dvec3.cs) vectorToRotate, double thetaRadians, [dvec3](https://github.com/Philip-Trettner/GlmSharp/blob/master/GlmSharp/GlmSharp/Vec3/dvec3.cs) axisVector)|Rotates the vector VectorToRotate around given axis AxisVector by Theta degrees|
 |Public|Static|[Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html)|[RotateVectorAroundAxisByRadians](#rotatevectoraroundaxisbyradians)([Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html) vectorToRotate, double thetaRadians, [Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html) axisVector)|Rotates the vector VectorToRotate around given axis AxisVector by Theta radians|
@@ -638,9 +638,7 @@ Gets the ECEF location and the Psi (Yaw), Theta (Pitch), and Phi (Roll) in radia
 ```c#
 public static FHeadingPitchRoll GetHeadingPitchRollFromUnityRotation
 (
-    Vector3 UnityRotation,
-    Vector3 UnityLocation,
-    GeoreferenceSystem GeoReferencingSystem
+    Vector3 UnityRotation
 )
 ```
 
@@ -649,8 +647,6 @@ Gets the Heading, Pitch, and Roll in degrees of the given Unity rotation at the 
 |Parameter|Description|
 |---|---|
 |UnityRotation|The Unity rotation in world space|
-|UnityLocation|The Unity location in world space|
-|GeoReferencingSystem|The GeoReferencing System reference|
 
 |Returns|
 |---|
@@ -773,8 +769,7 @@ Gets the Unity X, Y, Z coordinates and rotation from a DIS entity state PDU. Loc
 ```c#
 public static Vector3 GetUnityRotationFromEntityStatePdu
 (
-    EntityStatePdu EntityStatePduIn,
-    GeoreferenceSystem GeoReferencingSystem
+    EntityStatePdu EntityStatePduIn
 )
 ```
 
@@ -783,7 +778,6 @@ Gets Unity rotation from a DIS entity state PDU.
 |Parameter|Description|
 |---|---|
 |EntityStatePdu|The DIS PDU struct indicating the current state of the DIS entity|
-|GeoReferencingSystem|The GeoReferencing System reference|
 
 |Returns|
 |---|
@@ -800,8 +794,7 @@ public static Vector3 GetUnityRotationFromHeadingPitchRollDegreesAtLatLon
 (
     FHeadingPitchRoll HeadingPitchRollDegrees,
     double LatitudeDegrees,
-    double LongitudeDegrees,
-    GeoreferenceSystem GeoReferencingSystem
+    double LongitudeDegrees
 )
 ```
 
@@ -812,7 +805,6 @@ Get the Unity rotation from the given Heading, Pitch, Roll rotation in degrees.
 |HeadingPitchRollDegrees|The Heading, Pitch, Roll rotation in degrees to get the Unity rotation from|
 |LatitudeDegrees|The target latitude given in degrees|
 |LongitudeDegrees|The target longitude given in degrees|
-|GeoReferencingSystem|The GeoReferencing System reference|
 
 |Returns|
 |---|
@@ -829,8 +821,7 @@ public static Vector3 GetUnityRotationFromHeadingPitchRollRadiansAtLatLon
 (
     FHeadingPitchRoll HeadingPitchRollRadians,
     double LatitudeDegrees,
-    double LongitudeDegrees,
-    GeoreferenceSystem GeoReferencingSystem
+    double LongitudeDegrees
 )
 ```
 
@@ -841,7 +832,6 @@ Get the Unity rotation from the given Heading, Pitch, Roll rotation in radians.
 |HeadingPitchRollRadians|The Heading, Pitch, Roll rotation in radians to get the Unity rotation from|
 |LatitudeDegrees|The target latitude given in degrees|
 |LongitudeDegrees|The target longitude given in degrees|
-|GeoReferencingSystem|The GeoReferencing System reference|
 
 |Returns|
 |---|
@@ -858,8 +848,7 @@ public static Vector3 GetUnityRotationFromPsiThetaPhiDegreesAtLatLon
 (
     FPsiThetaPhi PsiThetaPhiDegrees,
     double LatitudeDegrees,
-    double LongitudeDegrees,
-    GeoreferenceSystem GeoReferencingSystem
+    double LongitudeDegrees
 )
 ```
 
@@ -870,7 +859,6 @@ Get the Unity rotation from the given Psi, Theta, Phi rotation in degrees.
 |PsiThetaPhiDegrees|The Psi, Theta, Phi rotation in degrees to get the Unity rotation from|
 |LatitudeDegrees|The target latitude given in degrees|
 |LongitudeDegrees|The target longitude given in degrees|
-|GeoReferencingSystem|The GeoReferencing System reference|
 
 |Returns|
 |---|
@@ -887,8 +875,7 @@ public static Vector3 GetUnityRotationFromPsiThetaPhiRadiansAtLatLon
 (
     FPsiThetaPhi PsiThetaPhiRadians,
     double LatitudeDegrees,
-    double LongitudeDegrees,
-    GeoreferenceSystem GeoReferencingSystem
+    double LongitudeDegrees
 )
 ```
 
@@ -899,7 +886,6 @@ Get the Unity rotation from the given Psi, Theta, Phi rotation in radians.
 |PsiThetaPhiRadians|The Psi, Theta, Phi rotation in radians to get the Unity rotation from|
 |LatitudeDegrees|The target latitude given in degrees|
 |LongitudeDegrees|The target longitude given in degrees|
-|GeoReferencingSystem|The GeoReferencing System reference|
 
 |Returns|
 |---|
