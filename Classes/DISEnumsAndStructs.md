@@ -29,14 +29,14 @@ None
 
 |Type|Name|Description|
 |---|---|---|
-|int|[EConnectionType](../Enums/ConnectionType)|The type of UDP connection being used.|
-|int|[EDeadReckoningAlgorithm](../Enums/DeadReckoningAlgorithm)|Algorthim to use in computing dead reckoning|
-|int|[EDestroyCode](../Enums/DestroyCode)|The cause of a DIS Unity Game Object being removed.|
-|int|[EDISCullingMode](../Enums/DISCullingMode)|Type of entity culling to perform|
-|int|[EEarthShape](../Enums/EarthShape)|The Earth shape being represented inside of Unity.|
-|int|[EEntityStateSendingMode](../Enums/EntityStateSendingMode)|Type of PDU to send for entity state updates|
-|byte|[EForceID](../Enums/ForceID)|Force identifier for an entity|
-|int|[EGroundClampingMode](../Enums/GroundClampingMode)|Type of ground clamping to use for an entity when available|
+|int|[EConnectionType](ConnectionType)|The type of UDP connection being used.|
+|int|[EDeadReckoningAlgorithm](DeadReckoningAlgorithm)|Algorthim to use in computing dead reckoning|
+|int|[EDestroyCode](DestroyCode)|The cause of a DIS Unity Game Object being removed.|
+|int|[EDISCullingMode](DISCullingMode)|Type of entity culling to perform|
+|int|[EEarthShape](EarthShape)|The Earth shape being represented inside of Unity.|
+|int|[EEntityStateSendingMode](EntityStateSendingMode)|Type of PDU to send for entity state updates|
+|byte|[EForceID](ForceID)|Force identifier for an entity|
+|int|[EGroundClampingMode](GroundClampingMode)|Type of ground clamping to use for an entity when available|
 
 [Back to Top](#dis-enums-and-structs)
 
@@ -46,12 +46,12 @@ None
 
 |Name|Description|
 |---|---|
-|[FEastNorthUp](../Structs/EastNorthUp)||
-|[FHeadingPitchRoll](../Structs/HeadingPitchRoll)||
-|[FLatLonAlt](../Structs/LatLonAlt)||
-|[FNorthEastDown](../Structs/NorthEastDown)||
-|[FPsiThetaPhi](../Structs/PsiThetaPhi)||
-|[FUTMCoordinates](../Structs/UTMCoordinates)||
+|[FEastNorthUp](EastNorthUp)||
+|[FHeadingPitchRoll](HeadingPitchRoll)||
+|[FLatLonAlt](LatLonAlt)||
+|[FNorthEastDown](NorthEastDown)||
+|[FPsiThetaPhi](PsiThetaPhi)||
+|[FUTMCoordinates](UTMCoordinates)||
 
 [Back to Top](#dis-enums-and-structs)
 

@@ -29,17 +29,17 @@ public class DISReceiveComponent
 
 |Access||Type|Name|Description|
 |---|---|---:|---|---|
-|Public||[FEntityID](../Structs/EntityID)|[CurrentEntityID](#currententityid)|A unique identifier to this entity in the sim.|
-|Public||[FEntityType](../Structs/EntityType)|[CurrentEntityType](#currententitytype)|Specifies the kind of entity, the country of design, the domain, the specific identification of the entity, and any extra information necessary for describing the entity|
+|Public||[FEntityID](EntityID)|[CurrentEntityID](#currententityid)|A unique identifier to this entity in the sim.|
+|Public||[FEntityType](EntityType)|[CurrentEntityType](#currententitytype)|Specifies the kind of entity, the country of design, the domain, the specific identification of the entity, and any extra information necessary for describing the entity|
 |Public||float|[DeadReckoningSmoothingPeriodSeconds](#deadreckoningsmoothingperiodseconds)|Number of seconds to smooth between dead reckoned information and packet information if dead reckoning is enabled|
 |Private||float|[DeltaTimeSinceLastPDU](#deltatimesincelastpdu)|The time in seconds since the last PDU was received|
 |Public||float|[DISCullingDistance](#discullingdistance)|The distance in Unity units from the camera that culling should begin happening|
 |Private||[Coroutine](https://docs.unity3d.com/ScriptReference/Coroutine.html)|[DISHeartbeatCoroutine](#disheartbeatcoroutine)|A reference to the coroutine that checks whether or not the DIS entity has timed out.|
 |Public||[DISGameManager](./DISGameManager)|[disGameManagerScript](#disgamemanagerscript)|A reference to the [DISGameManager](./DISGameManager) script|
-|Public||[EDISCullingMode](../Enums/DISCullingMode)|DISCullingMode|Determines what all DIS info should be culled|
+|Public||[EDISCullingMode](DISCullingMode)|DISCullingMode|Determines what all DIS info should be culled|
 |Public||float|[DISTimeoutSeconds](#distimeoutseconds)|The time to live for the entity. Gets reset every time a new Entity State PDU is received by the sim|
 |Private||[Vector3Double](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/Vector3Double.cs)|[EntityECEFLocationDifference](#entityeceflocationdifference)|The difference between the entity's current and previous ECEF locations|
-|Public||[EForceID](../Enums/ForceID)|[EntityForceID](#entityforceid)|The Force ID of the associated entity. Specifies the team or side the DIS entity is on|
+|Public||[EForceID](ForceID)|[EntityForceID](#entityforceid)|The Force ID of the associated entity. Specifies the team or side the DIS entity is on|
 |Public||string|[EntityMarking](#entitymarking)|A friendly name for the DIS entity|
 |Private||[Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html)|[EntityRotationDifference](#entityrotationdifference)|The difference between the entity's current and previous rotations|
 |Private||[GeoReferenceSystem](./GeoreferenceSystem)|[georeferenceScript](#georeferencescript)|A reference to the [GeoreferenceSystem](./GeoreferenceSystem) script.|
@@ -50,7 +50,7 @@ public class DISReceiveComponent
 |Private||int|[NumberEntityStatePDUsReceived](#numberentitystatepdusreceived)|The number of entity state pdus that have been received for this entity|
 |Public||bool|[PerformDeadReckoning](#performdeadreckoning)|Whether or not dead reckoning should be performed for this entity|
 |Public||bool|[PerformDeadReckoningSmoothing](#performdeadreckoningsmoothing)|Whether or not dead reckoning should be locally smoothed for this entity|
-|Public||[EGroundClampingMode](../Enums/GroundClampingMode)|[PerformGroundClamping](#performgroundclamping)|Determines how this entity should be ground clamped|
+|Public||[EGroundClampingMode](GroundClampingMode)|[PerformGroundClamping](#performgroundclamping)|Determines how this entity should be ground clamped|
 |Public||bool|[SpawnedFromNetwork](#spawnedfromnetwork)|Whether or not the associated entity was spawned by the network or not|
 
 [Back to Top](#dis-receive-component)

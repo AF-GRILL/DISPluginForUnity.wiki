@@ -49,7 +49,7 @@ public class DISGameManager
 |Event Type|Event Name|Description|
 |---|---|---|
 |[UnityEvent](https://docs.unity3d.com/ScriptReference/Events.UnityEvent.html)<[GameObject](https://docs.unity3d.com/ScriptReference/GameObject.html), [EntityStatePdu](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/EntityStatePdu.cs)>|[e_CreateDISEntity](#e_createdisentity)|Called when a new DIS entity is created in Unity.|
-|[UnityEvent](https://docs.unity3d.com/ScriptReference/Events.UnityEvent.html)<[GameObject](https://docs.unity3d.com/ScriptReference/GameObject.html), [EDestroyCode](../Enums/DestroyCode)>|[e_DestroyDISEntity](#e_destroydisentity)|Called after a DIS entity is destroyed in Unity.|
+|[UnityEvent](https://docs.unity3d.com/ScriptReference/Events.UnityEvent.html)<[GameObject](https://docs.unity3d.com/ScriptReference/GameObject.html), [EDestroyCode](DestroyCode)>|[e_DestroyDISEntity](#e_destroydisentity)|Called after a DIS entity is destroyed in Unity.|
 
 ## Functions
 

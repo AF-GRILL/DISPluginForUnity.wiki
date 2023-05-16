@@ -29,7 +29,7 @@ public class DISSendComponent
 |---|---|---:|---|---|
 |Public||[EntityIDEditor](./EntityIDEditor)|[CurrentEntityID](#currententityid)|The Entity ID of the associated entity|
 |Public||[EntityTypeEditor](./EntityTypeEditor)|[CurrentEntityType](#currententitytype)|The Entity Type of the associated entity. Specifies the kind of entity, the country of design, the domain, the specific identification of the entity, and any extra information necessary for describing the entity.|
-|Public||[EDeadReckoningAlgorithm](../Enums/DeadReckoningAlgorithm)|[DeadReckoningAlgorithm](#deadreckoningalgorithm)|The dead reckoning algorithm to use|
+|Public||[EDeadReckoningAlgorithm](DeadReckoningAlgorithm)|[DeadReckoningAlgorithm](#deadreckoningalgorithm)|The dead reckoning algorithm to use|
 |Public||float|[DeadReckoningOrientationThresholdDegrees](#deadreckoningorientationthresholddegrees)|If the dead reckoning orientation deviates more than this value away from the actual orientation, a new Entity State PDU will be sent|
 |Public||float|[DeadReckoningPositionThresholdMeters](#deadreckoningpositionthresholdmeters)|If the dead reckoning position deviates more than this value away from the actual position in any axis, a new Entity State PDU will be sent|
 |Private||float|[DeltaTimeSinceLastPDU](#deltatimesincelastpdu)|The time in seconds since the last PDU was recieved for this entity|
@@ -38,10 +38,10 @@ public class DISSendComponent
 |Public||float|[DISHeartbeatSeconds](#disheartbeatseconds)|How often an Entity State PDU should be sent out for this entity|
 |Public||int|[EntityAppearance](#entityappearance)|Specifies the dynamic changes to the entities appearance attributes|
 |Public||int|[EntityCapabilities](#entitycapabilities)|The DIS Capabilities that the entity should have|
-|Public||[EForceID](../Enums/ForceID)|[EntityForceID](#entityforceid)|Specifies the team or side the DIS entity is on|
+|Public||[EForceID](ForceID)|[EntityForceID](#entityforceid)|Specifies the team or side the DIS entity is on|
 |Public||string|[EntityMarking](#entitymarking)|Designates a friendly name for the DIS entity|
 |Public||float|[EntityStateCalculationRate](#entitystatecalculationrate)|The rate at which the timer that calculates the current linear velocity, linear acceleration, and angular acceleration of the entity gets executed|
-|Public||[EEntityStateSendingMode](../Enums/EntityStateSendingMode)|[EntityStatePDUSendingMode](#entitystatepdusendingmode)|Dictates if none are sent, Entity State PDUs are sent, or Entity State Update PDUs are sent|
+|Public||[EEntityStateSendingMode](EntityStateSendingMode)|[EntityStatePDUSendingMode](#entitystatepdusendingmode)|Dictates if none are sent, Entity State PDUs are sent, or Entity State Update PDUs are sent|
 |Private||[GeoreferenceSystem](./GeoreferenceSystem)|[georeferenceScript](#georeferencescript)|A reference to the [GeoreferenceSystem](./GeoreferenceSystem) script.|
 |Private||[Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html)|[LastCalculatedAngularVelocity](#lastcalculatedangularvelocity)|The angluar velocity at the last calculation step|
 |Private||[Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html)|[LastCalculatedBodyLinearAcceleration](#lastcalculatedbodylinearacceleration)|The body linear acceleration at the last calculation step|
@@ -74,7 +74,7 @@ public class DISSendComponent
 |Public||[EntityStatePdu](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/EntityStatePdu.cs)|[FormEntityStatePDU](#formentitystatepdu)()|Forms an Entity State PDU based on current known information about the Entity|
 |Private||void|[OnDestroy](#ondestroy)()|This function is called when the MonoBehaviour will be destroyed.|
 |Public||bool|[SendEntityStatePDU](#sendentitystatepdu)()|Attempts to send an updated Entity State or Entity State Update PDU|
-|Public||void|[SetDeadReckoningAlgorithm](#setdeadreckoningalgorithm)([EDeadReckoningAlgorithm](../Enums/DeadReckoningAlgorithm) NewDeadReckoningAlgorithm)|Updates the Dead Reckoning algorithm being used by the Send Component|
+|Public||void|[SetDeadReckoningAlgorithm](#setdeadreckoningalgorithm)([EDeadReckoningAlgorithm](DeadReckoningAlgorithm) NewDeadReckoningAlgorithm)|Updates the Dead Reckoning algorithm being used by the Send Component|
 |Public||void|[SetEntityAppearance](#setentityappearance)(int NewEntityAppearance)|Updates the appearance of the entity|
 |Public||void|[SetEntityCapabilities](#setentitycapabilities)(int NewEntityCapabilities)|Updates the Capabilities that the entity has|
 |Private||void|[Start](#start)()|Start is called on the frame when a script is enabled just before any of the Update methods are called the first time.|
