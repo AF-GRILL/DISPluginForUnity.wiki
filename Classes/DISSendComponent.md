@@ -28,21 +28,21 @@ public class DISSendComponent
 |Access||Type|Name|Description|
 |---|---|---:|---|---|
 |Public||ushort|[CurrentEntityID](#currententityid)|The Entity ID of the associated entity. Each Entity ID should be unique to an entity in the sim. The Site ID and Application ID will be retrieved from the DISGameManager|
-|Public||[EntityTypeEditor](./EntityTypeEditor)|[CurrentEntityType](#currententitytype)|The Entity Type of the associated entity. Specifies the kind of entity, the country of design, the domain, the specific identification of the entity, and any extra information necessary for describing the entity.|
-|Public||[EDeadReckoningAlgorithm](../Enums/DeadReckoningAlgorithm)|[DeadReckoningAlgorithm](#deadreckoningalgorithm)|The dead reckoning algorithm to use|
+|Public||[EntityTypeEditor](EntityTypeEditor)|[CurrentEntityType](#currententitytype)|The Entity Type of the associated entity. Specifies the kind of entity, the country of design, the domain, the specific identification of the entity, and any extra information necessary for describing the entity.|
+|Public||[EDeadReckoningAlgorithm](DeadReckoningAlgorithm)|[DeadReckoningAlgorithm](#deadreckoningalgorithm)|The dead reckoning algorithm to use|
 |Public||float|[DeadReckoningOrientationThresholdDegrees](#deadreckoningorientationthresholddegrees)|If the dead reckoning orientation deviates more than this value away from the actual orientation, a new Entity State PDU will be sent|
 |Public||float|[DeadReckoningPositionThresholdMeters](#deadreckoningpositionthresholdmeters)|If the dead reckoning position deviates more than this value away from the actual position in any axis, a new Entity State PDU will be sent|
 |Private||float|[DeltaTimeSinceLastCalculationUpdate](#deltatimesincelastcalculationupdate)|The time in seconds since the last linear velocity, linear acceleration, and angular velocity parameters were calculated.|
 |Private||float|[DeltaTimeSinceLastPDU](#deltatimesincelastpdu)|The time in seconds since the last PDU was recieved for this entity|
 |Public||[GameObject](https://docs.unity3d.com/ScriptReference/GameObject.html)|[DISGameManager](#disgamemanager)|A reference to the DIS game manager game object|
-|Private||[DISGameManager](./DISGameManager)|[disGameManagerScript](#disgamemanagerscript)|A reference to the [DISGameManager](./DISGameManager) script|
+|Private||[DISGameManager](DISGameManager)|[disGameManagerScript](#disgamemanagerscript)|A reference to the [DISGameManager](DISGameManager) script|
 |Public||float|[DISHeartbeatSeconds](#disheartbeatseconds)|How often an Entity State PDU should be sent out for this entity|
 |Public||int|[EntityAppearance](#entityappearance)|Specifies the dynamic changes to the entities appearance attributes|
 |Public||int|[EntityCapabilities](#entitycapabilities)|The DIS Capabilities that the entity should have|
-|Public||[EForceID](../Enums/ForceID)|[EntityForceID](#entityforceid)|Specifies the team or side the DIS entity is on|
+|Public||[EForceID](ForceID)|[EntityForceID](#entityforceid)|Specifies the team or side the DIS entity is on|
 |Public||string|[EntityMarking](#entitymarking)|Designates a friendly name for the DIS entity|
-|Public||[EEntityStateSendingMode](../Enums/EntityStateSendingMode)|[EntityStatePDUSendingMode](#entitystatepdusendingmode)|Dictates if none are sent, Entity State PDUs are sent, or Entity State Update PDUs are sent|
-|Private||[GeoreferenceSystem](./GeoreferenceSystem)|[georeferenceScript](#georeferencescript)|A reference to the [GeoreferenceSystem](./GeoreferenceSystem) script.|
+|Public||[EEntityStateSendingMode](EntityStateSendingMode)|[EntityStatePDUSendingMode](#entitystatepdusendingmode)|Dictates if none are sent, Entity State PDUs are sent, or Entity State Update PDUs are sent|
+|Private||[GeoreferenceSystem](GeoreferenceSystem)|[georeferenceScript](#georeferencescript)|A reference to the [GeoreferenceSystem](GeoreferenceSystem) script.|
 |Private||[Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html)|[LastCalculatedAngularVelocity](#lastcalculatedangularvelocity)|The angluar velocity at the last calculation step|
 |Private||[Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html)|[LastCalculatedBodyLinearAcceleration](#lastcalculatedbodylinearacceleration)|The body linear acceleration at the last calculation step|
 |Private||[Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html)|[LastCalculatedBodyLinearVelocity](#lastcalculatedbodylinearvelocity)|The body linear velocity at the last calculation step|
@@ -53,7 +53,7 @@ public class DISSendComponent
 |Private||[Quaternion](https://docs.unity3d.com/ScriptReference/Quaternion.html)|[LastCalculatedUnityRotation](#lastcalculatedunityrotation)|The Unity rotation at the last calculation step|
 |Public||[EntityStatePdu](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/EntityStatePdu.cs)|[MostRecentDeadReckoningPDU](#mostrecentdeadreckoningpdu)|The most recent Dead Reckoned Entity State PDU that has been calculated|
 |Public||[EntityStatePdu](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/EntityStatePdu.cs)|[MostRecentEntityStatePDU](#mostrecententitystatepdu)|The most recent Entity State PDU that has been received|
-|Private||[PDUSender](./PDUSender)|[pduSenderScript](#pdusenderscript)|A reference to the [PDUSender](./PDUSender) script.|
+|Private||[PDUSender](PDUSender)|[pduSenderScript](#pdusenderscript)|A reference to the [PDUSender](PDUSender) script.|
 
 [Back to Top](#dis-send-component)
 
@@ -74,7 +74,7 @@ public class DISSendComponent
 |Public||[EntityStatePdu](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/EntityStatePdu.cs)|[FormEntityStatePDU](#formentitystatepdu)()|Forms an Entity State PDU based on current known information about the Entity|
 |Private||void|[OnDestroy](#ondestroy)()|This function is called when the MonoBehaviour will be destroyed.|
 |Public||bool|[SendEntityStatePDU](#sendentitystatepdu)()|Attempts to send an updated Entity State or Entity State Update PDU|
-|Public||void|[SetDeadReckoningAlgorithm](#setdeadreckoningalgorithm)([EDeadReckoningAlgorithm](../Enums/DeadReckoningAlgorithm) NewDeadReckoningAlgorithm)|Updates the Dead Reckoning algorithm being used by the Send Component|
+|Public||void|[SetDeadReckoningAlgorithm](#setdeadreckoningalgorithm)([EDeadReckoningAlgorithm](DeadReckoningAlgorithm) NewDeadReckoningAlgorithm)|Updates the Dead Reckoning algorithm being used by the Send Component|
 |Public||void|[SetEntityAppearance](#setentityappearance)(int NewEntityAppearance)|Updates the appearance of the entity|
 |Public||void|[SetEntityCapabilities](#setentitycapabilities)(int NewEntityCapabilities)|Updates the Capabilities that the entity has|
 |Private||void|[Start](#start)()|Start is called on the frame when a script is enabled just before any of the Update methods are called the first time.|
@@ -195,7 +195,7 @@ A reference to the DIS game manager.
 private Coroutine DISHeartbeatCoroutine
 ```
 
-A reference to the [DISGameManager](./DISGameManager) script
+A reference to the [DISGameManager](DISGameManager) script
 
 [Back to Top](#dis-send-component)
 
@@ -289,7 +289,7 @@ Distribution of Entity State PDUs are handled internally by the DIS Component vi
 public GeoreferenceSystem georeferenceScript
 ```
 
-A reference to the [GeoreferenceSystem](./GeoreferenceSystem) script.
+A reference to the [GeoreferenceSystem](GeoreferenceSystem) script.
 
 [Back to Top](#dis-send-component)
 
@@ -421,7 +421,7 @@ The most recent Entity State PDU that has been received.
 
 ```
 
-A reference to the [PDUSender](./PDUSender) script.
+A reference to the [PDUSender](PDUSender) script.
 
 [Back to Top](#dis-send-component)
 

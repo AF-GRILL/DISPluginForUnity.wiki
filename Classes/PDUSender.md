@@ -28,7 +28,7 @@ public class PDUSender
 |Access||Type|Name|Description|
 |---|---|---:|---|---|
 |Public||bool|[autoConnectAtStart](#autoconnectatstart)|Whether or not to auto connect the receive address on start.|
-|Public||[EConnectionType](../Enums/ConnectionType)|[ConnectionType](#connectiontype)|The type of connection used in sending out the PDUs.|
+|Public||[EConnectionType](ConnectionType)|[ConnectionType](#connectiontype)|The type of connection used in sending out the PDUs.|
 |Private||[DataOutputStream](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Utilities/DataOutputStream.cs)|[dos](#dos)|The data stream that is used to convert PDUs to bytes prior to emitting them as UDP packets.|
 |Private||Exception|[exception](#exception)|The exception that is used if the PDU Sender fails at some point during its runtime. Contains reasoning behind the failure.|
 |Public||string|[ipAddressString](#ipaddressstring)|The IP Address to receive UDP packets from. An IP Address of 0.0.0.0 listens to all connection on the specified port.|

@@ -1,6 +1,6 @@
 # Concurrent Enumerator
 
-Houses functionality to implement thread safe concurrent enumerators. Utilized in the [ConcurrentList](./ConcurrentList) class.
+Houses functionality to implement thread safe concurrent enumerators. Utilized in the [ConcurrentList](ConcurrentList) class.
 
 ```c#
 public class ConcurrentEnumerator<T> 

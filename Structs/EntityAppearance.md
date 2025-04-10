@@ -14,7 +14,7 @@ public struct FEntityAppearance
 
 |Type|Name|Description|
 |---:|---|---|
-|[EEntityDamage](../Enums/EntityDamage)|[Damage](#damage)|Describes the damaged appearance of an entity|
+|[EEntityDamage](EntityDamage)|[Damage](#damage)|Describes the damaged appearance of an entity|
 |bool|[FirePowerKilled](#fire-power-killed)|Describes the visual effects characteristic of Fire-power kills|
 |int|[HatchState](#hatch-state)|Describes the state of the hatch|
 |bool|[IsDeactivated](#is-deactivated)|Describes the state if a platform|

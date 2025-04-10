@@ -19,7 +19,7 @@ public class EntityTypeMapping
 
 |Access||Type|Name|Description|
 |---|---|---:|---|---|
-|Public||List<[EntityTypeEditor](./EntityTypeEditor)>|[entityTypes](#entitytypes)|List of entity types this mapping is tied to.|
+|Public||List<[EntityTypeEditor](EntityTypeEditor)>|[entityTypes](#entitytypes)|List of entity types this mapping is tied to.|
 |Public||string|[friendlyName](#friendlyname)|The friendly name used to describe this entity type mapping.|
 |Public||[GameObject](https://docs.unity3d.com/ScriptReference/GameObject.html)|[gameObject](#gameobject)|The Unity game object that the related entity types are mapped to.|
 

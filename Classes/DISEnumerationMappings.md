@@ -20,7 +20,7 @@ public class DISEnumerationMappings
 
 |Access||Type|Name|Description|
 |---|---|---:|---|---|
-|Public||List<[EntityTypeMapping](./EntityTypeMapping)\>|[EntityTypeMappings](#entitytypemappings)|The mapping between DIS Entity IDs and corresponding entity actors.|
+|Public||List<[EntityTypeMapping](EntityTypeMapping)\>|[EntityTypeMappings](#entitytypemappings)|The mapping between DIS Entity IDs and corresponding entity actors.|
 
 [Back to Top](#dis-enumeration-mappings)
 

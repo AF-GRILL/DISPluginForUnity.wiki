@@ -39,7 +39,7 @@ class PDUProcessor
 |Access||Return|Name|Description|
 |---|---|---:|---|---|
 |Public||void|[CheckForUpdates](#checkforupdates)()|Function that checks the [_pduMessageQueue](#_pdumessagequeue) for new UDP messages.|
-|Public||void|[OnUDPPacketReceived](#onudppacketreceived)(byte[] bytes, UDPReceiverMulti.[UDPReceiverMulti](./UDPReceiverMulti) udpReceiverMulti)|Called when a new UDP packet is received.|
+|Public||void|[OnUDPPacketReceived](#onudppacketreceived)(byte[] bytes, UDPReceiverMulti.[UDPReceiverMulti](UDPReceiverMulti) udpReceiverMulti)|Called when a new UDP packet is received.|
 
 [Back to Top](#pdu-processor)
 
@@ -117,7 +117,7 @@ Called when a new UDP packet is received.
 |Parameter|Description|
 |---|---|
 |receivedBytes|The contents of the UDP packet represented as a byte array.|
-|udpReceiverMulti|The [UDPReceiveMulti](./UDPReceiverMulti) that received the UDP packet.|
+|udpReceiverMulti|The [UDPReceiveMulti](UDPReceiverMulti) that received the UDP packet.|
 
 [Back to Top](#pdu-processor)
 

@@ -1,6 +1,6 @@
 # Concurrent List
 
-Houses functionality to implement thread safe concurrent lists. Utilized in the [UDPReceiverMulti](./UDPReceiverMulti) class.
+Houses functionality to implement thread safe concurrent lists. Utilized in the [UDPReceiverMulti](UDPReceiverMulti) class.
 
 ```c#
 public class ConcurrentList<T> 

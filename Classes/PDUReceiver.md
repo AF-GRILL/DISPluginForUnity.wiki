@@ -25,13 +25,13 @@ public class PDUReceiver
 |---|---|---:|---|---|
 |Public||bool|[allowLoopback](#allowloopback)|Whether or not packets sent by the local machine should be processed.|
 |Public||bool|[autoConnectAtStart](#autoconnectatstart)|Whether or not to auto connect the receive address on start.|
-|Private||[DISGameManager](./DISGameManager)|[disManagerScript](#dismanagerscript)|A reference to the [DISGameManager](./DISGameManager) script|
+|Private||[DISGameManager](DISGameManager)|[disManagerScript](#dismanagerscript)|A reference to the [DISGameManager](DISGameManager) script|
 |Private||IPAddress|[ipAddress](#ipaddress)|The .Net container for the IP Address to use for receiving UDP messages.|
 |Public||string|[ipAddressString](#ipaddressstring)|The IP Address to receive UDP packets from. An IP Address of 0.0.0.0 listens to all connection on the specified port.|
 |Public||string|[multicastAddress](#multicastaddress)|The multicast address to receive UDP packets from. DIS transient multicast groups range from 224.252.0.0 - 224.255.255.255 per IANA standards.|
-|Private||[PDUProcessor](./PDUProcessor)|[pduProcessor](#pduprocessor)|A reference to the [PDUProcessor](./PDUProcessor) script.|
+|Private||[PDUProcessor](PDUProcessor)|[pduProcessor](#pduprocessor)|A reference to the [PDUProcessor](PDUProcessor) script.|
 |Public||int|[port](#port)|The Port to receive UDP packets from. Valid Port ranges are from 1024 to 65535.|
-|Private||[UDPReceiverMulti](./UDPReceiverMulti)|[receiver](#receiver)|The UDP Receiver Multi class that this PDU Receiver is registered to.|
+|Private||[UDPReceiverMulti](UDPReceiverMulti)|[receiver](#receiver)|The UDP Receiver Multi class that this PDU Receiver is registered to.|
 |Public||bool|[useMulticast](#usemulticast)|Whether or not multicast should be used with this receive socket.|
 
 [Back to Top](#pdu-receiver)
@@ -92,7 +92,7 @@ Whether or not to auto connect the receive address on start.
 private DISGameManager disManagerScript
 ```
 
-A reference to the [DISGameManager](./DISGameManager) script
+A reference to the [DISGameManager](DISGameManager) script
 
 [Back to Top](#pdu-receiver)
 
@@ -140,7 +140,7 @@ The multicast address to receive UDP packets from. DIS transient multicast group
 private PDUProcessor pduProcessor
 ```
 
-A reference to the [PDUProcessor](./PDUProcessor) script.
+A reference to the [PDUProcessor](PDUProcessor) script.
 
 [Back to Top](#pdu-receiver)
 

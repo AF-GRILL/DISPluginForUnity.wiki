@@ -35,11 +35,11 @@ class UDPReceiverMulti
 |Private||int|[MAX_QUEUE_SIZE](#max_queue_size)|The maximum number of queued PDUs before the most recent ones get removed.|
 |Public||string|[multicastAddress](#multicastaddress)|The multicast address to receive UDP packets from. DIS transient multicast groups range from 224.252.0.0 - 224.255.255.255 per IANA standards.|
 |Public||string|[MulticastAddress](#multicastaddress-1)|Public getter/setter for [multicastAddress](#multicastaddress).|
-|||List\<[PDUProcessorInterface](./PDUProcessorInterface)>|[pduProcessors](#pduprocessors)|List that contains all PDU Processors that will get informed when a new UDP packet is received by this UDP Receiver Multi.|
+|||List\<[PDUProcessorInterface](PDUProcessorInterface)>|[pduProcessors](#pduprocessors)|List that contains all PDU Processors that will get informed when a new UDP packet is received by this UDP Receiver Multi.|
 |Public||int|[port](#port)|The Port to receive UDP packets from. Valid Port ranges are from 1024 to 65535.|
 |Public||int|[Port](#port-1)|Public getter/setter for [Port](#port).|
 |Private||Thread|[receiveThread](#receivethread)|The thread that is responsible for running the PDU receiver.|
-|Private||[ConcurrentList](./ConcurrentList)\<byte[]>|[udpPacketList](#udppacketlist)|The concurrent queue that houses all PDUs that have been received and are awaiting being processed.|
+|Private||[ConcurrentList](ConcurrentList)\<byte[]>|[udpPacketList](#udppacketlist)|The concurrent queue that houses all PDUs that have been received and are awaiting being processed.|
 |Public||bool|[useMulticast](#usemulticast)|Whether or not multicast should be used with this receive socket.|
 |Public||bool|[UseMulticast](#usemulticast-1)|Public getter/setter for [useMulticast](#usemulticast).|
 
@@ -68,9 +68,9 @@ class UDPReceiverMulti
 |Private||void|[asyncReceive](#asyncreceive)(IAsyncResult result)|The function being used by the [UdpClient](#client) as the async callback when a new UDP message is received.|
 |Private||void|[BeginReceive](#beginreceive)()|Initializes info needed on the [receiveThread](#receivethread) when it is started up.|
 |Public||void|[beginReceiving](#beginreceiving)()|Starts the [receiveThread](#receivethread) for receiving UDP messages.|
-|Public||void|[registerPDUProcessor](#registerpduprocessor)([PDUProcessorInterface](./PDUProcessorInterface) pduProcessor)|Registers a new PDU Processor that will have received PDUs sent to it.|
+|Public||void|[registerPDUProcessor](#registerpduprocessor)([PDUProcessorInterface](PDUProcessorInterface) pduProcessor)|Registers a new PDU Processor that will have received PDUs sent to it.|
 |Public||void|[StopReceiving](#stopreceiving)()|Stops receiving new UDP packets and closes associated threads.|
-|Public||void|[unregisterPDUProcessor](#unregisterpduprocessor)([PDUProcessorInterface](./PDUProcessorInterface) pduProcessor)|Unregisters a PDU Processor from the UDP Receiver Multi.|
+|Public||void|[unregisterPDUProcessor](#unregisterpduprocessor)([PDUProcessorInterface](PDUProcessorInterface) pduProcessor)|Unregisters a PDU Processor from the UDP Receiver Multi.|
 
 [Back to Top](#udp-receiver-multi)
 

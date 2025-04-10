@@ -27,12 +27,12 @@ public class DISGameManager
 |---|---|---:|---|---|
 |Public||int|[ApplicationID](#applicationid)|The Application ID of this application instance|
 |Public||[GameObject](https://docs.unity3d.com/ScriptReference/GameObject.html)|[DISEntityParentContainer](#disentityparentcontainer)|The parent container that spawned DIS entities should be placed in.|
-|Public||[DISEnumerationMappings](./DISEnumerationMappings)|[DISEnumerationMapping](#disenumerationmapping)|The mapping between DIS Entity IDs and corresponding entity actors|
+|Public||[DISEnumerationMappings](DISEnumerationMappings)|[DISEnumerationMapping](#disenumerationmapping)|The mapping between DIS Entity IDs and corresponding entity actors|
 |Private||Dictionary\<UInt64, [GameObject](https://docs.unity3d.com/ScriptReference/GameObject.html)\>|[entityIDDictionary](#entityiddictionary)|Dictionary that contains all mappings between entity IDs and their associated Unity game objects.|
 |Private||Dictionary\<UInt64, [GameObject](https://docs.unity3d.com/ScriptReference/GameObject.html)\>|[entityTypeDictionary](#entitytypedictionary)|Dictionary that contains all mappings between entity types and their associated Unity game objects.|
-|Private||Dictionary\<[EntityTypeEditor](./EntityTypeEditor), [GameObject](https://docs.unity3d.com/ScriptReference/GameObject.html)\>|[entityTypeWildcardDictionary](#entitytypewildcarddictionary)|The mapping between DIS Wildcards and corresponding entity actors|
+|Private||Dictionary\<[EntityTypeEditor](EntityTypeEditor), [GameObject](https://docs.unity3d.com/ScriptReference/GameObject.html)\>|[entityTypeWildcardDictionary](#entitytypewildcarddictionary)|The mapping between DIS Wildcards and corresponding entity actors|
 |Public||int|[ExerciseID](#exerciseid)|The Exercise ID of the DIS sim|
-|Private||[GeoreferenceSystem](./GeoreferenceSystem)|[georeferenceScript](#georeferencescript)|A reference to the georeference script.|
+|Private||[GeoreferenceSystem](GeoreferenceSystem)|[georeferenceScript](#georeferencescript)|A reference to the georeference script.|
 |Public||int|[SiteID](#siteid)|The Site ID of this application instance|
 
 [Back to Top](#dis-game-manager)
@@ -50,7 +50,7 @@ public class DISGameManager
 |Event Type|Event Name|Description|
 |---|---|---|
 |[UnityEvent](https://docs.unity3d.com/ScriptReference/Events.UnityEvent.html)<[GameObject](https://docs.unity3d.com/ScriptReference/GameObject.html), [EntityStatePdu](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/EntityStatePdu.cs)>|[e_CreateDISEntity](#e_createdisentity)|Called when a new DIS entity is created in Unity.|
-|[UnityEvent](https://docs.unity3d.com/ScriptReference/Events.UnityEvent.html)<[GameObject](https://docs.unity3d.com/ScriptReference/GameObject.html), [EDestroyCode](../Enums/DestroyCode)>|[e_DestroyDISEntity](#e_destroydisentity)|Called after a DIS entity is destroyed in Unity.|
+|[UnityEvent](https://docs.unity3d.com/ScriptReference/Events.UnityEvent.html)<[GameObject](https://docs.unity3d.com/ScriptReference/GameObject.html), [EDestroyCode](DestroyCode)>|[e_DestroyDISEntity](#e_destroydisentity)|Called after a DIS entity is destroyed in Unity.|
 |[UnityEvent](https://docs.unity3d.com/ScriptReference/Events.UnityEvent.html)<[DetonationPDU](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/DetonationPdu.cs)|[OnNoSpecificEntityDetonationPDUReceived](#onnospecificentitydetonationpdureceived)|Called after a Detonation PDU with NO_SPECIFIC_ENTITY as its Munition ID is received. Passes the Detonation PDU as a parameter.|
 
 ## Functions
@@ -59,7 +59,7 @@ public class DISGameManager
 |---|---|---:|---|---|
 |Public||bool|[AddDISEntityToMap](#adddisentitytomap)([EntityID](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/EntityID.cs) EntityIDToAdd, [GameObject](https://docs.unity3d.com/ScriptReference/GameObject.html) gameObjectToMapTo)|Adds a new entry to the DIS Entity map|
 |Private||void|[Awake](#awake)()|Awake is called when the script instance is being loaded.|
-|Private||[DISReceiveComponent](./DISReceiveComponent)|[GetAssociatedDISReceiveComponent](#getassociateddisreceivecomponent)([EntityID](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/EntityID.cs) EntityIDIn)|Retrieves the DISReceiveComponent attached to the actor of the given ID|
+|Private||[DISReceiveComponent](DISReceiveComponent)|[GetAssociatedDISReceiveComponent](#getassociateddisreceivecomponent)([EntityID](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/EntityID.cs) EntityIDIn)|Retrieves the DISReceiveComponent attached to the actor of the given ID|
 |Private||void|[InitializeEntityTypeMappings](#initializeentitytypemappings)|Initializes the [entityTypeDictionary](#entitytypedictionary) dictionary.|
 |Public||bool|[RemoveDISEntityFromMap](#removedisentityfrommap)([EntityID](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/EntityID.cs) EntityIDToRemove)|Removes the entry correlating to the given Entity ID from the DIS Entity map|
 |Private||[GameObject](https://docs.unity3d.com/ScriptReference/GameObject.html)|[SpawnOrGetGameObjectFromEntityStatePDU](#spawnorgetgameobjectfromentitystatepdu)([EntityStatePdu](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/EntityStatePdu.cs) EntityStatePDUIn)|Spawns a new Unreal actor for given Entity State PDU if mapping exists|
