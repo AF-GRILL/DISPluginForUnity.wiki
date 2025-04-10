@@ -31,8 +31,8 @@ public static class PDUUtil
 |Access||Return|Name|Description|
 |---|---|---:|---|---|
 |Public|Static|[EntityStatePdu](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/EntityStatePdu.cs)|[DeepCopyEntityStatePDU](#deepcopyentitystatepdu)([EntityStatePdu](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/EntityStatePdu.cs) EntityStatePDUIn)|Deep copies an Entity State PDU.|
-|Public|Static|UInt64|[EntityIDToUInt64](#entityidtouint64)([FEntityID](EntityID) entityID)|Converts a DIS Entity ID to a UInt64.|
-|Public|Static|UInt64|[EntityTypeToUInt64](#entitytypetouint64)([FEntityType](EntityType) entityType)|Converts a DIS Entity Type to a UInt64.|
+|Public|Static|UInt64|[EntityIDToUInt64](#entityidtouint64)([FEntityID](../Structs/EntityID) entityID)|Converts a DIS Entity ID to a UInt64.|
+|Public|Static|UInt64|[EntityTypeToUInt64](#entitytypetouint64)([FEntityType](../Structs/EntityType) entityType)|Converts a DIS Entity Type to a UInt64.|
 |Public|Static|string|[getEntityStatePDUMarkingSAE](#getentitystatepdumarkingsae)([EntityStatePdu](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/EntityStatePdu.cs) entityStatePdu)|Gets the Marking and Entity ID from the given Entity State PDU and converts them to a combined string.|
 |Public|Static|string|[getEntityTypeAsString](#getentitytypeasstring)([EntityStatePdu](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/EntityStatePdu.cs) entityStatePdu)|Gets the Entity Type from the given Entity State PDU and converts it to a string.|
 |Public|Static|string|[getMarkingAsString](#getmarkingasstring)([EntityStatePdu](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/EntityStatePdu.cs) entityStatePdu)|Gets the Marking from the given Entity State PDU and converts it to a string.|

@@ -38,7 +38,7 @@ class PDUProcessor
 
 |Access||Return|Name|Description|
 |---|---|---:|---|---|
-|Public||void|[CheckForUpdate](#checkforupdate)()|Function that checks the [_pduMessageQueue](#_pdumessagequeue) for new UDP messages.|
+|Public||void|[CheckForUpdates](#checkforupdates)()|Function that checks the [_pduMessageQueue](#_pdumessagequeue) for new UDP messages.|
 |Public||void|[OnUDPPacketReceived](#onudppacketreceived)(byte[] bytes, UDPReceiverMulti.[UDPReceiverMulti](./UDPReceiverMulti) udpReceiverMulti)|Called when a new UDP packet is received.|
 
 [Back to Top](#pdu-processor)
@@ -90,10 +90,10 @@ Constructor that takes in the Message Delegate to call when a new UDP packet is 
 
 ---
 
-### CheckForUpdate
+### CheckForUpdates
 
 ```c#
-public void CheckForUpdate()
+public void CheckForUpdates()
 ```
 
 Function that checks the [_pduMessageQueue](#_pdumessagequeue) for new UDP messages.

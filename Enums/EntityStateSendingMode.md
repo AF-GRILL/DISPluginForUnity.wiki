@@ -1,6 +1,6 @@
 # Entity State Sending Mode
 
-Holds enums for dictating type of sending modes usable by the [DIS Send Component](DISSendComponent).
+Holds enums for dictating type of sending modes usable by the [DIS Send Component](../Classes/DISSendComponent).
 
 ```c#
 public enum EEntityStateSendingMode

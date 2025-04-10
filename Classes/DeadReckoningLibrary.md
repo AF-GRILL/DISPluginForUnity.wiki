@@ -2,7 +2,7 @@
 
 Dead Reckoning Blueprint Function Library. Houses functions for performing dead reckoning.
 
-```cpp
+```c#
 public class DeadReckoningLibrary
 ```
 
@@ -32,14 +32,14 @@ public class DeadReckoningLibrary
 
 |Access||Return|Name|Description|
 |---|---|---:|---|---|
-|Public|Static|[Orientation](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/Orientation.cs)|[CalculateBodyDeadReckonedPosition](#calculatebodydeadreckonedposition)([dvec3](https://github.com/Philip-Trettner/GlmSharp/blob/master/GlmSharp/GlmSharp/Vec3/dvec3.cs) entityLocation, [dvec3](https://github.com/Philip-Trettner/GlmSharp/blob/master/GlmSharp/GlmSharp/Vec3/dvec3.cs) entityLinearVelocity, [dvec3](https://github.com/Philip-Trettner/GlmSharp/blob/master/GlmSharp/GlmSharp/Vec3/dvec3.cs) entityLinearAcceleration, [dvec3](https://github.com/Philip-Trettner/GlmSharp/blob/master/GlmSharp/GlmSharp/Vec3/dvec3.cs) entityAngularVelocity, [Orientation](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/Orientation.cs) entityOrientation, float deltaTime)|Calculates the new position vector using the given velocity, acceleration, and time increment given in body coordinates|
+|Public|Static|[Orientation](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/Orientation.cs)|[CalculateBodyDeadReckonedPosition](#calculatebodydeadreckonedposition)([dvec3](https://github.com/Philip-Trettner/GlmSharp/blob/master/GlmSharp/GlmSharp/Vec3/dvec3.cs) entityLocation, [dvec3](https://github.com/Philip-Trettner/GlmSharp/blob/master/GlmSharp/GlmSharp/Vec3/dvec3.cs) entityLinearVelocity, [dvec3](https://github.com/Philip-Trettner/GlmSharp/blob/master/GlmSharp/GlmSharp/Vec3/dvec3.cs) entityLinearAcceleration, [dvec3](https://github.com/Philip-Trettner/GlmSharp/blob/master/GlmSharp/GlmSharp/Vec3/dvec3.cs) entityAngularVelocity, [Orientation](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/Orientation.cs) entityOrientation, float deltaTime, bool includeAcceleration)|Calculates the new position vector using the given velocity, acceleration, and time increment given in body coordinates|
 |Public|Static|[Orientation](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/Orientation.cs)|[CalculateDeadReckonedOrientation](#calculatedeadreckonedorientation)([Orientation](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/Orientation.cs) entityOrientation, [dvec3](https://github.com/Philip-Trettner/GlmSharp/blob/master/GlmSharp/GlmSharp/Vec3/dvec3.cs) entityAngularVelocity, float deltaTime)|Calculates the new orientation vector using the given velocity, acceleration, and time increment|
 |Public|Static|[dvec3](https://github.com/Philip-Trettner/GlmSharp/blob/master/GlmSharp/GlmSharp/Vec3/dvec3.cs)|[CalculateDeadReckonedPosition](#calculatedeadreckonedposition)([dvec3](https://github.com/Philip-Trettner/GlmSharp/blob/master/GlmSharp/GlmSharp/Vec3/dvec3.cs) PositionVector, [dvec3](https://github.com/Philip-Trettner/GlmSharp/blob/master/GlmSharp/GlmSharp/Vec3/dvec3.cs) VelocityVector, [dvec3](https://github.com/Philip-Trettner/GlmSharp/blob/master/GlmSharp/GlmSharp/Vec3/dvec3.cs) AccelerationVector, float DeltaTime)|Calculates the new position vector using the given velocity, acceleration, and time increment|
 |Public|Static|[Orientation](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/Orientation.cs)|[CalculateOrientationFromQuaternion](#calculateorientationfromquaternion)([dvec3](https://github.com/Philip-Trettner/GlmSharp/blob/master/GlmSharp/GlmSharp/Vec3/dvec3.cs) AngularVelocity, [Quaternion](https://docs.unity3d.com/ScriptReference/Quaternion.html) localQuaternion, float deltaTime)|Converts a Quaternion into an OpenDIS Orientation (Psi, Theta, Phi).|
-|Public|Static|[dmat3](https://github.com/Philip-Trettner/GlmSharp/blob/master/GlmSharp/GlmSharp/Mat3x3/dmat3.cs)([dvec3](https://github.com/Philip-Trettner/GlmSharp/blob/master/GlmSharp/GlmSharp/Vec3/dvec3.cs) AngularVelocityVector, double DeltaTime)|Calculates and returns the dead reckoning matrix used for calculating entity rotation|
+|Public|Static|[dmat3](https://github.com/Philip-Trettner/GlmSharp/blob/master/GlmSharp/GlmSharp/Mat3x3/dmat3.cs)|[CreateDeadReckoningMatrix](#createdeadreckoningmatrix)([dvec3](https://github.com/Philip-Trettner/GlmSharp/blob/master/GlmSharp/GlmSharp/Vec3/dvec3.cs) AngularVelocityVector, double DeltaTime)|Calculates and returns the dead reckoning matrix used for calculating entity rotation|
 |Public|Static|[Quaternion](https://docs.unity3d.com/ScriptReference/Quaternion.html)|[CreateDeadReckoningQuaternion](#createdeadreckoningquaternion)([dvec3](https://github.com/Philip-Trettner/GlmSharp/blob/master/GlmSharp/GlmSharp/Vec3/dvec3.cs) AngularVelocityVector, double DeltaTime)|Calculates and returns the dead reckoning quaternion used for calculating entity rotation|
 |Public|Static|bool|[DeadReckoning](#deadreckoning)([EntityStatePdu](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/EntityStatePdu.cs) EntityPduToDeadReckon, float DeltaTime, ref [EntityStatePdu](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/EntityStatePdu.cs) DeadReckonedPdu)|Performs dead reckoning on the given Entity PDU|
-|Public|Static|byte[]|[FormOtherParameters](#formotherparameters)([EDeadReckoningAlgorithm](DeadReckoningAlgorithm) DeadReckoningAlgorithm, [Orientation](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/Orientation.cs) EntityPsiThetaPhiRadians, [Vector3Double](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/Vector3Double.cs) EntityECEFLocation)|Forms the Other Parameters section utilized in Dead Reckoning Parameters|
+|Public|Static|byte[]|[FormOtherParameters](#formotherparameters)([EDeadReckoningAlgorithm](../Enums/DeadReckoningAlgorithm) DeadReckoningAlgorithm, [Orientation](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/Orientation.cs) EntityPsiThetaPhiRadians, [Vector3Double](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/Vector3Double.cs) EntityECEFLocation)|Forms the Other Parameters section utilized in Dead Reckoning Parameters|
 |Public|Static|[dmat3](https://github.com/Philip-Trettner/GlmSharp/blob/master/GlmSharp/GlmSharp/Mat3x3/dmat3.cs)|[GetEntityOrientationMatrix](#getentityorientationmatrix)([Orientation](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/Orientation.cs) entityOrientation)|Calculates a DIS entity's orientation matrix from the provided Euler angles|
 |Public|Static|[Quaternion](https://docs.unity3d.com/ScriptReference/Quaternion.html)|[GetEntityOrientationQuaternion](#getentityorientationquaternion)(double PsiRadians, double ThetaRadians, double PhiRadians)|Calculates a DIS entity's orientation quaternion from the provided Euler angles|
 |Public|Static|bool|[GetLocalEulerAngles](#getlocaleulerangles)(byte[] otherParameters, out [Orientation](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/Orientation.cs) localRotation)|Gets the local yaw, pitch, and roll from the other parameters structure. The yaw, pitch, and roll act on the entity's local North, East, Down vectors|
@@ -53,7 +53,7 @@ public class DeadReckoningLibrary
 
 ### ALLOWABLE_FLOATING_POINT_ERROR
 
-```cpp
+```c#
 private static readonly double ALLOWABLE_FLOATING_POINT_ERROR = 1e-7
 ```
 
@@ -65,7 +65,7 @@ The minimum offset a floating point number can have to be approximately equal.
 
 ### MIN_ROTATION_RATE
 
-```cpp
+```c#
 private static readonly double MIN_ROTATION_RATE = 0.2 * Math.PI / 180
 ```
 
@@ -77,7 +77,7 @@ Minimum significant rotation rate = 1deg/5sec.
 
 ### CalculateBodyDeadReckonedPosition
 
-```cpp
+```c#
 public static dvec3 CalculateBodyDeadReckonedPosition
 (
     dvec3 entityLocation,
@@ -85,7 +85,8 @@ public static dvec3 CalculateBodyDeadReckonedPosition
     dvec3 entityLinearAcceleration,
     dvec3 entityAngularVelocity,
     Orientation entityOrientation,
-    float deltaTime
+    float deltaTime,
+    bool includeAcceleration
 )
 ```
 
@@ -99,6 +100,7 @@ Calculates the new position vector using the given velocity, acceleration, and t
 |entityAngularVelocity|The initial angular acceleration in body coordinates.|
 |entityOrientation|The orientation of the entity in radians.|
 |deltaTime|The time increment for dead reckoning calculation.|
+|includeAcceleration|Whether or not acceleration should be included in the body position calculation. Acceleration is typically not used for FPB and RPB dead reckoning formulas.|
 
 |Returns|
 |---|
@@ -110,7 +112,7 @@ Calculates the new position vector using the given velocity, acceleration, and t
 
 ### CalculateDeadReckonedOrientation
 
-```cpp
+```c#
 public static Orientation CalculateDeadReckonedOrientation
 (
     Orientation entityOrientation,
@@ -137,7 +139,7 @@ Calculates the new orientation vector using the given velocity, acceleration, an
 
 ### CalculateDeadReckonedPosition
 
-```cpp
+```c#
 public static dvec3 CalculateDeadReckonedPosition
 (
     dvec3 entityLocation,
@@ -166,7 +168,7 @@ Calculates the new position vector using the given velocity, acceleration, and t
 
 ### CalculateOrientationFromQuaternion
 
-```cpp
+```c#
 public static Orientation CalculateOrientationFromQuaternion
 (
     dvec3 AngularVelocity,
@@ -191,9 +193,34 @@ Calculates the new position vector using the given velocity, acceleration, and t
 
 ---
 
+### CreateDeadReckoningMatrix
+
+```c#
+public static dmat3 CreateDeadReckoningMatrix
+(
+    dvec3 entityAngularVelocity,
+    float deltaTime
+)
+```
+
+Calculates and returns the dead reckoning matrix used for calculating entity rotation
+
+|Parameter|Description|
+|---|---|
+|entityAngularVelocity|The angular velocity vector in body coordinates|
+|DeltaTime|The time increment for dead reckoning calculations|
+
+|Returns|
+|---|
+|The dead reckoning matrix based off the given Entity Angular Velocity|
+
+[Back to Top](#dead-reckoning-library)
+
+---
+
 ### CreateDeadReckoningQuaternion
 
-```cpp
+```c#
 public static Quaternion CreateDeadReckoningQuaternion
 (
     dvec3 AngularVelocityVector,
@@ -218,7 +245,7 @@ Calculates and returns the dead reckoning quaternion used for calculating entity
 
 ### DeadReckoning
 
-```cpp
+```c#
 public static bool DeadReckoning
 (
     EntityStatePdu EntityPduToDeadReckon,
@@ -245,7 +272,7 @@ Performs dead reckoning on the given Entity PDU.
 
 ### FormOtherParameters
 
-```cpp
+```c#
 public static byte[] FormOtherParameters
 (
     EDeadReckoningAlgorithm DeadReckoningAlgorithm,
@@ -272,7 +299,7 @@ Forms the Other Parameters section utilized in Dead Reckoning Parameters.
 
 ### GetEntityOrientationMatrix
 
-```cpp
+```c#
 public static dmat3 GetEntityOrientationMatrix
 (
     Orientation entityOrientation
@@ -295,7 +322,7 @@ Calculates a DIS entity's orientation matrix from the provided Euler angles.
 
 ### GetEntityOrientationQuaternion
 
-```cpp
+```c#
 public static Quaternion GetEntityOrientationQuaternion
 (
     double PsiRadians,
@@ -322,7 +349,7 @@ Calculates a DIS entity's orientation quaternion from the provided Euler angles.
 
 ### GetLocalEulerAngles
 
-```cpp
+```c#
 public static bool GetLocalEulerAngles
 (
     byte[] otherParameters,
@@ -347,7 +374,7 @@ Gets the local yaw, pitch, and roll from the other parameters structure. The yaw
 
 ### GetLocalQuaternionAngles
 
-```cpp
+```c#
 public static bool GetLocalQuaternionAngles
 (
     byte[] otherParameters,

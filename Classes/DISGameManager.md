@@ -30,6 +30,7 @@ public class DISGameManager
 |Public||[DISEnumerationMappings](./DISEnumerationMappings)|[DISEnumerationMapping](#disenumerationmapping)|The mapping between DIS Entity IDs and corresponding entity actors|
 |Private||Dictionary\<UInt64, [GameObject](https://docs.unity3d.com/ScriptReference/GameObject.html)\>|[entityIDDictionary](#entityiddictionary)|Dictionary that contains all mappings between entity IDs and their associated Unity game objects.|
 |Private||Dictionary\<UInt64, [GameObject](https://docs.unity3d.com/ScriptReference/GameObject.html)\>|[entityTypeDictionary](#entitytypedictionary)|Dictionary that contains all mappings between entity types and their associated Unity game objects.|
+|Private||Dictionary\<[EntityTypeEditor](./EntityTypeEditor), [GameObject](https://docs.unity3d.com/ScriptReference/GameObject.html)\>|[entityTypeWildcardDictionary](#entitytypewildcarddictionary)|The mapping between DIS Wildcards and corresponding entity actors|
 |Public||int|[ExerciseID](#exerciseid)|The Exercise ID of the DIS sim|
 |Private||[GeoreferenceSystem](./GeoreferenceSystem)|[georeferenceScript](#georeferencescript)|A reference to the georeference script.|
 |Public||int|[SiteID](#siteid)|The Site ID of this application instance|
@@ -49,7 +50,8 @@ public class DISGameManager
 |Event Type|Event Name|Description|
 |---|---|---|
 |[UnityEvent](https://docs.unity3d.com/ScriptReference/Events.UnityEvent.html)<[GameObject](https://docs.unity3d.com/ScriptReference/GameObject.html), [EntityStatePdu](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/EntityStatePdu.cs)>|[e_CreateDISEntity](#e_createdisentity)|Called when a new DIS entity is created in Unity.|
-|[UnityEvent](https://docs.unity3d.com/ScriptReference/Events.UnityEvent.html)<[GameObject](https://docs.unity3d.com/ScriptReference/GameObject.html), [EDestroyCode](DestroyCode)>|[e_DestroyDISEntity](#e_destroydisentity)|Called after a DIS entity is destroyed in Unity.|
+|[UnityEvent](https://docs.unity3d.com/ScriptReference/Events.UnityEvent.html)<[GameObject](https://docs.unity3d.com/ScriptReference/GameObject.html), [EDestroyCode](../Enums/DestroyCode)>|[e_DestroyDISEntity](#e_destroydisentity)|Called after a DIS entity is destroyed in Unity.|
+|[UnityEvent](https://docs.unity3d.com/ScriptReference/Events.UnityEvent.html)<[DetonationPDU](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/DetonationPdu.cs)|[OnNoSpecificEntityDetonationPDUReceived](#onnospecificentitydetonationpdureceived)|Called after a Detonation PDU with NO_SPECIFIC_ENTITY as its Munition ID is received. Passes the Detonation PDU as a parameter.|
 
 ## Functions
 
@@ -123,6 +125,18 @@ private Dictionary<UInt64, GameObject> entityTypeDictionary
 ```
 
 Dictionary that contains all mappings between entity types and their associated Unity game objects.
+
+[Back to Top](#dis-game-manager)
+
+---
+
+### EntityTypeWildcardDictionary
+
+```c#
+private Dictionary<EntityTypeEditor, GameObject> entityTypeDictionary
+```
+
+The mapping between DIS Wildcards and corresponding entity actors
 
 [Back to Top](#dis-game-manager)
 
@@ -205,6 +219,22 @@ Called after a DIS entity is destroyed in Unity.
 |---|---|
 |GameObject|The Unity game object that was destroyed.|
 |EDestroyCode|The cause of the Unity game object being destroyed.|
+
+[Back to Top](#dis-game-manager)
+
+---
+
+### OnNoSpecificEntityDetonationPDUReceived
+
+```c#
+public UnityEvent<DetonationPdu> OnNoSpecificEntityDetonationPDUReceived
+```
+
+Called after a Detonation PDU with NO_SPECIFIC_ENTITY as its Munition ID is received. Passes the Detonation PDU as a parameter.
+
+|Parameter|Description|
+|---|---|
+|DetonationPdu|The Detonation PDU to be passed to the listeners.|
 
 [Back to Top](#dis-game-manager)
 

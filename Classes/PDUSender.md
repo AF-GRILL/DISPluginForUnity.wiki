@@ -28,12 +28,13 @@ public class PDUSender
 |Access||Type|Name|Description|
 |---|---|---:|---|---|
 |Public||bool|[autoConnectAtStart](#autoconnectatstart)|Whether or not to auto connect the receive address on start.|
-|Public||[EConnectionType](ConnectionType)|[ConnectionType](#connectiontype)|The type of connection used in sending out the PDUs.|
+|Public||[EConnectionType](../Enums/ConnectionType)|[ConnectionType](#connectiontype)|The type of connection used in sending out the PDUs.|
 |Private||[DataOutputStream](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Utilities/DataOutputStream.cs)|[dos](#dos)|The data stream that is used to convert PDUs to bytes prior to emitting them as UDP packets.|
 |Private||Exception|[exception](#exception)|The exception that is used if the PDU Sender fails at some point during its runtime. Contains reasoning behind the failure.|
 |Public||string|[ipAddressString](#ipaddressstring)|The IP Address to receive UDP packets from. An IP Address of 0.0.0.0 listens to all connection on the specified port.|
 |Public||int|[maxQueueSize](#maxqueuesize)|The maximum number of queued PDUs before the most recent ones get removed.|
 |Private||ConcurrentQueue\<byte[]>|[pdus](#pdus)|The concurrent queue that houses all PDUs that are awaiting being sent on the network.|
+|Public||short|[multicastTtl](#multicastttl)|Time to Live for emitted packets if multicast is used.|
 |Public||int|[port](#port)|The Port to receive UDP packets from. Valid Port ranges are from 1024 to 65535.|
 |Private||bool|[sending](#sending)|Whether or not the PDU Sender is currently sending PDUs.|
 |Private||Thread|[thread](#thread)|The thread that is responsible for running the PDU Sender.|
@@ -174,6 +175,18 @@ private ConcurrentQueue<byte[]> pdus
 ```
 
 The concurrent queue that houses all PDUs that are awaiting being sent on the network.
+
+[Back to Top](#pdu-sender)
+
+---
+
+### MulticastTTL
+
+```c#
+public int multicastTtl = 255
+```
+
+Time to Live for emitted packets if multicast is used.
 
 [Back to Top](#pdu-sender)
 

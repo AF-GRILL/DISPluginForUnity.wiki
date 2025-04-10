@@ -29,17 +29,18 @@ public class DISReceiveComponent
 
 |Access||Type|Name|Description|
 |---|---|---:|---|---|
-|Public||[FEntityID](EntityID)|[CurrentEntityID](#currententityid)|A unique identifier to this entity in the sim.|
-|Public||[FEntityType](EntityType)|[CurrentEntityType](#currententitytype)|Specifies the kind of entity, the country of design, the domain, the specific identification of the entity, and any extra information necessary for describing the entity|
+|Public||bool|[ApplyToOwner](#applytoowner)|To automatically apply entity states to the owner actor.|
+|Public||[FEntityID](../Structs/EntityID)|[CurrentEntityID](#currententityid)|A unique identifier to this entity in the sim.|
+|Public||[EntityTypeEditor](./EntityTypeEditor)|[CurrentEntityType](#currententitytype)|Specifies the kind of entity, the country of design, the domain, the specific identification of the entity, and any extra information necessary for describing the entity|
 |Public||float|[DeadReckoningSmoothingPeriodSeconds](#deadreckoningsmoothingperiodseconds)|Number of seconds to smooth between dead reckoned information and packet information if dead reckoning is enabled|
 |Private||float|[DeltaTimeSinceLastPDU](#deltatimesincelastpdu)|The time in seconds since the last PDU was received|
 |Public||float|[DISCullingDistance](#discullingdistance)|The distance in Unity units from the camera that culling should begin happening|
 |Private||[Coroutine](https://docs.unity3d.com/ScriptReference/Coroutine.html)|[DISHeartbeatCoroutine](#disheartbeatcoroutine)|A reference to the coroutine that checks whether or not the DIS entity has timed out.|
 |Public||[DISGameManager](./DISGameManager)|[disGameManagerScript](#disgamemanagerscript)|A reference to the [DISGameManager](./DISGameManager) script|
-|Public||[EDISCullingMode](DISCullingMode)|DISCullingMode|Determines what all DIS info should be culled|
+|Public||[EDISCullingMode](../Enums/DISCullingMode)|DISCullingMode|Determines what all DIS info should be culled|
 |Public||float|[DISTimeoutSeconds](#distimeoutseconds)|The time to live for the entity. Gets reset every time a new Entity State PDU is received by the sim|
 |Private||[Vector3Double](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/Vector3Double.cs)|[EntityECEFLocationDifference](#entityeceflocationdifference)|The difference between the entity's current and previous ECEF locations|
-|Public||[EForceID](ForceID)|[EntityForceID](#entityforceid)|The Force ID of the associated entity. Specifies the team or side the DIS entity is on|
+|Public||[EForceID](../Enums/ForceID)|[EntityForceID](#entityforceid)|The Force ID of the associated entity. Specifies the team or side the DIS entity is on|
 |Public||string|[EntityMarking](#entitymarking)|A friendly name for the DIS entity|
 |Private||[Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html)|[EntityRotationDifference](#entityrotationdifference)|The difference between the entity's current and previous rotations|
 |Private||[GeoReferenceSystem](./GeoreferenceSystem)|[georeferenceScript](#georeferencescript)|A reference to the [GeoreferenceSystem](./GeoreferenceSystem) script.|
@@ -50,7 +51,7 @@ public class DISReceiveComponent
 |Private||int|[NumberEntityStatePDUsReceived](#numberentitystatepdusreceived)|The number of entity state pdus that have been received for this entity|
 |Public||bool|[PerformDeadReckoning](#performdeadreckoning)|Whether or not dead reckoning should be performed for this entity|
 |Public||bool|[PerformDeadReckoningSmoothing](#performdeadreckoningsmoothing)|Whether or not dead reckoning should be locally smoothed for this entity|
-|Public||[EGroundClampingMode](GroundClampingMode)|[PerformGroundClamping](#performgroundclamping)|Determines how this entity should be ground clamped|
+|Public||[EGroundClampingMode](../Enums/GroundClampingMode)|[PerformGroundClamping](#performgroundclamping)|Determines how this entity should be ground clamped|
 |Public||bool|[SpawnedFromNetwork](#spawnedfromnetwork)|Whether or not the associated entity was spawned by the network or not|
 
 [Back to Top](#dis-receive-component)
@@ -62,11 +63,15 @@ public class DISReceiveComponent
 |Event Type|Event Name|Description|
 |---|---|---|
 |[UnityEvent](https://docs.unity3d.com/ScriptReference/Events.UnityEvent.html)<[EntityStatePdu](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/EntityStatePdu.cs)>|[OnDeadReckoningUpdate](#ondeadreckoningupdate)|Passes out an Entity State PDU with updated dead reckoning variables as a parameter|
+|[UnityEvent](https://docs.unity3d.com/ScriptReference/Events.UnityEvent.html)<[DesignatorPdu](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/DesignatorPdu.cs)>|[OnDesignatorPDUProcessed](#ondesignatorpduprocessed)|Called after a Designator PDU is processed|
 |[UnityEvent](https://docs.unity3d.com/ScriptReference/Events.UnityEvent.html)<[DetonationPdu](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/DetonationPdu.cs)>|[OnDetonationPDUProcessed](#ondetonationpduprocessed)|Called after a Detonation PDU is processed|
+|[UnityEvent](https://docs.unity3d.com/ScriptReference/Events.UnityEvent.html)<[ElectronicEmissionsPdu](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/ElectronicEmissionsPdu.cs)>|[OnElectronicEmissionsPDUProcessed](#onelectronicemissionspduprocessed)|Called after an Electronic Emissions PDU is processed|
 |[UnityEvent](https://docs.unity3d.com/ScriptReference/Events.UnityEvent.html)<[EntityStatePdu](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/EntityStatePdu.cs)>|[OnEntityStatePDUProcessed](#onentitystatepduprocessed)|Called after an Entity State PDU is processed|
 |[UnityEvent](https://docs.unity3d.com/ScriptReference/Events.UnityEvent.html)<[EntityStateUpdatePdu](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/EntityStateUpdatePdu.cs)>|[OnEntityStateUpdatePDUProcessed](#onentitystateupdatepduprocessed)|Called after an Entity State Update PDU is processed|
 |[UnityEvent](https://docs.unity3d.com/ScriptReference/Events.UnityEvent.html)<[FirePdu](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/FirePdu.cs)>|[OnFirePDUProcessed](#onfirepduprocessed)|Called after a Fire PDU is processed|
+|[UnityEvent](https://docs.unity3d.com/ScriptReference/Events.UnityEvent.html)<[Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html), [Quaternion](https://docs.unity3d.com/ScriptReference/Quaternion.html)>|[OnGroundClampingUpdate](#ongroundclampingupdate)|Called after Ground Clamping is performed by the component.|
 |[UnityEvent](https://docs.unity3d.com/ScriptReference/Events.UnityEvent.html)<[RemoveEntityPdu](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/RemoveEntityPdu.cs)>|[OnRemoveEntityPDUProcessed](#onremoveentitypduprocessed)|Called after a RemoveEntity PDU is processed|
+|[UnityEvent](https://docs.unity3d.com/ScriptReference/Events.UnityEvent.html)<[SignalPdu](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/SignalPdu.cs)>|[OnSignalPDUProcessed](#onsignalpduprocessed)|Called after a Signal PDU is processed|
 |[UnityEvent](https://docs.unity3d.com/ScriptReference/Events.UnityEvent.html)<[StartResumePdu](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/StartResumePdu.cs)>|[OnStartResumePDUProcessed](#onstartresumepduprocessed)|Called after a Start/Resume PDU is processed|
 |[UnityEvent](https://docs.unity3d.com/ScriptReference/Events.UnityEvent.html)<[StopFreezePdu](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/StopFreezePdu.cs)>|[OnStopFreezePDUProcessed](#onstopfreezepduprocessed)|Called after a Stop/Freeze PDU is processed|
 
@@ -74,16 +79,20 @@ public class DISReceiveComponent
 
 |Access||Return|Name|Description|
 |---|---|---:|---|---|
+|Public||void|[ApplyToOwnerIfActivated](#applytoownerifactivated)([EntityStatePdu](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/EntityStatePdu.cs) StatePDU)|Applies the location and rotation to the given Entity State PDU to the owning actor|
 |||IEnumerator|[DelayedDestroy](#delayeddestroy)(float timeToDelay)|Responsible for destroying a DIS entity that times out.|
 |Public||void|[DoDeadReckoning](#dodeadreckoning)(float DeltaTime)|Calculates the dead reckoned PDU with given time DeltaTime|
 |Public|virtual|void|[GroundClamping](#groundclamping)()|Clamps an entity to the ground|
+|Public||void|[HandleDesignatorPDU](#handledesignatorpdu)([DesignatorPdu](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/DesignatorPdu.cs) DesignatorPDUIn)|Handles receipt of a new designator PDU|
 |Public||void|[HandleDetonationPDU](#handledetonationpdu)([DetonationPdu](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/DetonationPdu.cs) DetonationPDUIn)|Handles receipt of a new detonation PDU|
 |||void|[HandleDISHeartbeat](#handledisheartbeat)()|Handles the coroutine responsible for timing out a DIS entity.|
+|Public||void|[HandleElectronicEmissionsPDU](#handleelectronicemissionspdu)([ElectronicEmissionsPdu](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/ElectronicEmissionsPdu.cs) NewElectronicEmissionsPDU)|Handles receipt of a new electronic emissions PDU|
 |Public||void|[HandleEntityStatePDU](#handleentitystatepdu)([EntityStatePdu](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/EntityStatePdu.cs) NewEntityStatePDU)|Handles receipt of a new entity state PDU|
 |Public||void|[HandleEntityStateUpdatePDU](#handleentitystateupdatepdu)([EntityStatePdu](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/EntityStatePdu.cs) NewEntityStateUpdatePDU)|Handles receipt of a new entity state update PDU|
 |Public||void|[HandleFirePDU](#handlefirepdu)([FirePdu](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/FirePdu.cs) FirePDUIn)|Handles receipt of a new fire PDU|
 |||double|[Lerp](#lerp)(double a, double b, float t)|Returns a value that is a percentage of the way between two given values.|
 |Public||void|[HandleRemoveEntityPDU](#handleremoveentitypdu)([RemoveEntityPdu](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/RemoveEntityPdu.cs) RemoveEntityPDUIn)|Handles receipt of a new remove entity PDU|
+|Public||void|[HandleSignalPDU](#handlesignalpdu)([SignalPdu](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/SignalPdu.cs) SignalPDUIn)|Handles receipt of a new signal PDU|
 |Public||void|[HandleStartResumePDU](#handlestartresumepdu)([StartResumePdu](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/StartResumePdu.cs) StartResumePDUIn)|Handles receipt of a new start resume PDU|
 |Public||void|[HandleStopFreezePDU](#handlestopfreezepdu)([StopFreezePdu](https://github.com/open-dis/open-dis-csharp/blob/master/CsharpDis6/OpenDis/Dis1998/Generated/StopFreezePdu.cs) StopFreezePDUIn)|Handles receipt of a new stop freeze PDU|
 |||float|[MapRangeClamped](#maprangeclamped)(float Value, float InRangeA, float InRangeB, float OutRangeA, float OutRangeB)|Maps a given value between two numbers and clamps it to a given range.|
@@ -98,6 +107,18 @@ public class DISReceiveComponent
 ---
 
 ## Details
+
+### ApplyToOwner
+
+```c#
+public bool ApplyToOwner = false
+```
+
+To automatically apply entity states to the owner actor.
+
+[Back to Top](#dis-receive-component)
+
+---
 
 ### CurrentEntityID
 
@@ -395,6 +416,22 @@ Called after a dead reckoning update is performed by the component.
 
 ---
 
+### OnDesignatorPDUProcessed
+
+```c#
+public UnityEvent<DesignatorPdu> OnDesignatorPDUProcessed
+```
+
+Called after a Designator PDU is processed.
+
+|Parameter|Description|
+|---|---|
+|DesignatorPDU|The Designator PDU to be passed to the listeners.|
+
+[Back to Top](#dis-receive-component)
+
+---
+
 ### OnDetonationPDUProcessed
 
 ```c#
@@ -406,6 +443,22 @@ Called after a Detonation PDU is processed.
 |Parameter|Description|
 |---|---|
 |DetonationPDU|The Detonation PDU to be passed to the listeners.|
+
+[Back to Top](#dis-receive-component)
+
+---
+
+### OnElectronicEmissionsPDUProcessed
+
+```c#
+public UnityEvent<ElectronicEmissionsPdu> OnElectronicEmissionsPDUProcessed
+```
+
+Called after an Electronic Emissions PDU is processed.
+
+|Parameter|Description|
+|---|---|
+|ElectronicEmissionsPDU|The Electronic Emissions PDU to be passed to the listeners.|
 
 [Back to Top](#dis-receive-component)
 
@@ -459,6 +512,27 @@ Called after a Fire PDU is processed.
 
 ---
 
+### OnGroundClampingUpdate
+
+```c#
+public UnityEvent<Vector3, Quaternion> OnGroundClampingUpdate
+```
+
+Called after Ground Clamping is performed by the component.
+Passes ground clamp position and rotation as parameters.
+
+NOTE: Gets called after receiving Entity State PDUs or finishing Dead Reckoning Updates if Ground Clamping is enabled on the DISComponent.
+Respective Entity State and Dead Reckoning events are called first. Implementing Ground Clamping location updates on top of these event may cause jitter in actor location.
+
+|Parameter|Description|
+|---|---|
+|Vector3|The location the entity should be ground clamped to.|
+|Quaternion|The roation the entity should have after ground clamping.|
+
+[Back to Top](#dis-receive-component)
+
+---
+
 ### OnRemoveEntityPDUProcessed
 
 ```c#
@@ -470,6 +544,22 @@ Called after a Remove Entity PDU is processed.
 |Parameter|Description|
 |---|---|
 |RemoveEntityPDU|The Remove Entity PDU to be passed to the listeners.|
+
+[Back to Top](#dis-receive-component)
+
+---
+
+### OnSignalPDUProcessed
+
+```c#
+public UnityEvent<SignalPdu> OnSignalPDUProcessed
+```
+
+Called after a Signal PDU is processed.
+
+|Parameter|Description|
+|---|---|
+|SignalPDU|The Signal PDU to be passed to the listeners.|
 
 [Back to Top](#dis-receive-component)
 
@@ -502,6 +592,25 @@ Called after a Stop/Freeze PDU is processed.
 |Parameter|Description|
 |---|---|
 |StopFreezePDU|The Stop Freeze PDU to be passed to the listeners.|
+
+[Back to Top](#dis-receive-component)
+
+---
+
+### ApplyToOwnerIfActivated
+
+```c#
+void ApplyToOwnerIfActivated
+(
+  EntityStatePdu StatePDU
+)
+```
+
+Applies the location and rotation to the given Entity State PDU to the owning actor
+
+|Parameter|Description|
+|---|---|
+|StatePDU|The Entity State PDU that contains the location and rotation to apply to the owning actor.|
 
 [Back to Top](#dis-receive-component)
 
@@ -583,6 +692,25 @@ Returns a value that is a percentage of the way between two given values.
 
 ---
 
+### HandleDesignatorPDU
+
+```c#
+public void HandleDesignatorPDU
+(
+  DesignatorPdu NewDesignatorPDU
+)
+```
+
+Handles receipt of a new designator PDU.
+
+|Parameter|Description|
+|---|---|
+|NewDesignatorPDU|The designator PDU being handled|
+
+[Back to Top](#dis-receive-component)
+
+---
+
 ### HandleDetonationPDU
 
 ```c#
@@ -609,6 +737,25 @@ void HandleDISHeartbeat()
 ```
 
 Handles the coroutine responsible for timing out a DIS entity.
+
+[Back to Top](#dis-receive-component)
+
+---
+
+### HandleElectronicEmissionsPDU
+
+```c#
+public void HandleElectronicEmissionsPDU
+(
+  ElectronicEmissionsPdu NewElectronicEmissionsPDU
+)
+```
+
+Handles receipt of a new electronic emissions PDU.
+
+|Parameter|Description|
+|---|---|
+|NewElectronicEmissionsPDU|The electronic emissions PDU being handled|
 
 [Back to Top](#dis-receive-component)
 
@@ -685,6 +832,25 @@ Handles receipt of a new remove entity PDU.
 |Parameter|Description|
 |---|---|
 |NewRemoveEntityPDU|The remove entity PDU being handled|
+
+[Back to Top](#dis-receive-component)
+
+---
+
+### HandleSignalPDU
+
+```c#
+public void HandleSignalPDU
+(
+  SignalPdu NewSignalPDUIn
+)
+```
+
+Handles receipt of a new Signal PDUs.
+
+|Parameter|Description|
+|---|---|
+|NewSignalPDUIn|The Signal PDU being handled|
 
 [Back to Top](#dis-receive-component)
 

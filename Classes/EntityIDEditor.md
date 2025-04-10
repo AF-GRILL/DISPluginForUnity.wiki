@@ -50,7 +50,7 @@ public class EntityIDEditor
 
 ### Application
 
-```cpp
+```c#
 int32 Application
 ```
 
@@ -74,7 +74,7 @@ Constant field that contains a the "." character.
 
 ### Entity
 
-```cpp
+```c#
 int32 Entity
 ```
 
@@ -86,7 +86,7 @@ The Entity ID.
 
 ### Site
 
-```cpp
+```c#
 int32 Site
 ```
 

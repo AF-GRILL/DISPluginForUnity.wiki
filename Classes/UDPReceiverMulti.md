@@ -2,7 +2,7 @@
 
 A class to handle receiving UDP packets via UDP sockets.
 
-```cpp
+```c#
 class UDPReceiverMulti
 ```
 
